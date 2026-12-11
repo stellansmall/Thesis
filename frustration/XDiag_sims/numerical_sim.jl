@@ -79,7 +79,7 @@ function all_vals(N::Int = 5, B::Real = 0.0, B_is_tesla::Bool = false)
     H["Dz"] = D_K
 
     set_verbosity(2)          # set verbosity for monitoring progress
-    vals = eigvals_lanczos(H, block, neigvals=N)
+        vals = eigvals_lanczos(H, block, neigvals=2^N)
     @show vals.eigenvalues
 
 end

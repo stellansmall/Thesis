@@ -57,7 +57,7 @@ def define_heisenberg_loop(
 
     # Zeeman Term: B * Sz
     for i in range(num_spins):
-        ham_list.append(("Z", [fmap[i]], -field_strength / 2.0))
+        ham_list.append(("Z", [fmap[i]], field_strength / 2.0))
 
     # Dzyaloshinskii-Moriya (DM) Spin-Orbit Term: D_z * (Sx Sy - Sy Sx)
     for i, j in edges:
@@ -74,12 +74,12 @@ def pma_initial(num_spins, chirality=None):
         raise ValueError("num_spins must be an odd number.")
 
     a = int((num_spins + 1) // 2)
-    # used for both total up and
+    # used for both total down and
     # chirality momentum number calculations
     # locked into a low-B regime with this but can be changed
 
     if chirality is None:
-        chirality = -1 * a * math.ceil(num_spins / 2) % num_spins
+        chirality = a * math.ceil(num_spins / 2) % num_spins
         # chirality should never really be none at this point since it's
         # defined in PMA but might as well be sure.
 
@@ -170,7 +170,7 @@ def interaction_term(theta_x, theta_y, theta_z):
     commute, so this is exact for a single bond.
     """
     tx, ty, tz = 4 * theta_x, 4 * theta_y, 4 * theta_z
-    W = QuantumCircuit(2, name="H")
+    W = QuantumCircuit(2, name="W")
     W.cx(0, 1)
     W.rx(tx / 2 - np.pi / 2, 0)
     W.h(0)
