@@ -66,22 +66,22 @@ def style_apa_axes(ax):
 grid_zero_field = [
     {
         "field": 0.0, "momentum": 1, "target_sz": -0.5,
-        "label": r"$k = +1,\; S_z = -1/2$",
+        "label": r"$k = +1,\; M = -1/2$",
         "color": "#0072B2", "linestyle": "-",
     },
     {
         "field": 0.0, "momentum": 1, "target_sz": 0.5,
-        "label": r"$k = +1,\; S_z = +1/2$",
+        "label": r"$k = +1,\; M = +1/2$",
         "color": "#009E73", "linestyle": "-.",
     },
     {
         "field": 0.0, "momentum": -1, "target_sz": -0.5,
-        "label": r"$k = -1,\; S_z = -1/2$",
+        "label": r"$k = -1,\; M = -1/2$",
         "color": "#D55E00", "linestyle": (0, (5, 1.5)),
     },
     {
         "field": 0.0, "momentum": -1, "target_sz": 0.5,
-        "label": r"$k = -1,\; S_z = +1/2$",
+        "label": r"$k = -1,\; M = +1/2$",
         "color": "#CC79A7", "linestyle": (0, (3, 1, 1, 1, 1, 1)),
     },
 ]
@@ -128,11 +128,11 @@ for target in grid_zero_field:
 # Exact zero-field doublet levels relative to the 0 K midpoint
 ax1.axhline(
     -0.5, color="#333333", linestyle="--", linewidth=1.3,
-    label=r"Exact $k = +1$ ($-0.50$ K)",
+    label=r"Exact $kM = - 1/2$ ($-0.50$ K)",
 )
 ax1.axhline(
     +0.5, color="#666666", linestyle=":", linewidth=1.4,
-    label=r"Exact $k = -1$ ($+0.50$ K)",
+    label=r"Exact $kM = 1/2$ ($+0.50$ K)",
 )
 
 ax1.set_xlabel("Optimization Iteration")
